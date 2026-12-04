@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Clava – Anmeldung</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<h1>Anmeldung bei TikTok</h1>
+<div id="out"><p>Kein Code in der Adresse gefunden.</p></div>
+<p>Den Code nur auf dem eigenen Server eingeben, nie in einen Chat schicken. Er ist nur wenige Minuten gültig.</p>
+<script>
+const p=new URLSearchParams(location.search),out=document.getElementById('out');
+const code=p.get('code'),err=p.get('error');
+if(err){out.textContent='Fehler: '+err+' '+(p.get('error_description')||'');}
+else if(code){out.innerHTML='<p>Dein Code:</p><p><code id="c"></code></p><p>State: <code id="s"></code></p>';
+document.getElementById('c').textContent=code;document.getElementById('s').textContent=p.get('state')||'-';}
+</script>
+</body></html>
